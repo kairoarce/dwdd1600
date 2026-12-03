@@ -135,13 +135,15 @@ main a {
 }
 
 .angeloGallery {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
 }
 
-.angeloGallery section {
-    flex-basis: 50%;
-    margin: 1rem 0;
+@media only screen and (max-width: 500px) {
+    .angeloGallery {
+        grid-template-columns: 1fr;
+    }
 
 }
 
@@ -153,7 +155,7 @@ main a {
 }
 
 .angeloGallery img {
-    width: 98%;
+    width: 100%;
     height: auto;
     border-radius: 5px;
 }
